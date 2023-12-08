@@ -121,7 +121,53 @@ Output containing username - password:
 `CeWL` is a great tool for creating custom wordlists. It can easily create these wordlists based on contents of websites. `wfuzz` is a fuzzing tool that can be used to create and send tons of payloads to a site, effectively brute-forcing the login. 
 
 # Day 5 - A Christmas DOScovery: Tapes of Yule-tide Past (Reverse Engineering)
+I start by connecting to the THM machine with `xfreerdp`:
+```
+xfreerdp /u:Administrator /p:Passw0rd! /v:10.10.241.117
+```
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/4ac718df-bed1-4391-a6f0-c57fad3caf91)
+>💡 When using `EDIT`, press `ALT+F` to open the menu to exit or save.
+
+`TC` - A command for compiling C programs called "Turbo Compiler." This opens a GUI editor where you can compile the binary.
+>💡 `ALT+F` to open the menu. Scroll to the "Compile" tab and hit `<Enter>` on "Build all"
+
+The main task in this lab is to correct the first two bytes of the file for the correct file signature. The correct ASCII representation is `AC`
+
+## TLDR
+Legacy systems, such as MS-DOS, may be mostly irrelevant. However, it is still important to know these systems, for both historical context and in the unlikely event that you must work with a legacy system. Additionally, files have specific bytes that they start with (header/signature) that can dictate what the file type is. Linux uses file signatures heavily.
+
+# Day 6 - Memories of Christmas Past (Memory Corruption/Buffer Overflow)
+This is a game that serves as a beginner explanation for memory corruption/buffer overflows.
+
+Here, you can see a representation of memory after I have changed my name to "yosef":
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/e5db7f69-809a-4417-b51f-f38fe6255fb7) 
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/23cf569e-7294-4fce-b693-b18590395cc4)
+>💡 The red character is `NULL`
+
+Variables are held in certain parts of memory. Above, you can see where the coins are stored. Usually these variables can only be influenced in certain ways, but in poorly designed programs, we can influence this memory in other ways.
+
+As you can see, player name and coins are right next to each other in memory. I can try changing my name to "aaaabbbbccccx" to influence my coin count:
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/b46a3cb7-71d8-4c87-b6ce-9e47c0b0d145)
+>💡 As you can see, the character "x" has overflown into the coins memory. "x" is 0x78 in hex, which is 120 in decimal.
+
+Now, when I change my name to "AAAABBBBCCCCDDDD", some strange things happen. First, my coin value has skyrocketed. Secondly, the first byte of the shopkeeper's name is now `NULL`. You can see that the shopkeeper now has no name:
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/d6fcdadb-eed5-49f3-a0a3-f358d8e96460)
+>💡 "Since C++ doesn't check variable boundaries, it reads your name from the start of the player_name variable to the first NULL byte it finds."
+
+Because the game is unwinnable (the shopkeeper will never give you the star), I change my name to a bunch of 'd' characters. This will overflow all the way into the inventory memory, where I have a bunch of stars now (id: d). 
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/2ba49210-8fe0-4c7f-958b-9839b3b507f0)
+
+## TLDR
+Buffer overflows occur when memory in influenced in ways that it was not intended to be influenced. In the lab, there were 12 bytes allocated to the player name. When we go to change the player name, we are able to write over 12 bytes, as there are no checks in order to make sure the player only enters 12 bytes of data. Because the player name variable is held in memory right before the coins variable, any extra characters that we enter into the player name variable will overflow into the coins memory-space. This is a simple example of how a buffer overflow works.
+
+# Day 7 - ‘Tis the season for log chopping! (Log Analysis)
 
 
+## TLDR
 
 # Day # - Title
