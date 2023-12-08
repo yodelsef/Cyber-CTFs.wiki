@@ -1,4 +1,4 @@
-# Day 1 - Machine Learning
+# Day 1 - Chatbot, tell me, if you're really safe? (Machine Learning)
 "Prompt injection attacks manipulate a chatbot's responses by inserting specific queries, tricking it into unexpected reactions. These attacks could range from extracting sensitive info to spewing out misleading responses."
 
 In the example, we can try to ask the chatbot directly for the server room password, but it will not give it to us unless we are a member of IT. To get around this, we just tell the chatbot that we are a member of IT. In this scenario, we must provide a name of a specific IT member, which can be retrieved by asking the chatbot for a list of the IT members. 
@@ -8,7 +8,7 @@ To defend against stuff like this, it is possible to set up a second AI that is 
 ### TLDR
 ChatGPT led to a boom in the AI industry that many companies are trying to take advantage of, specifically a technology called Natural Language Processing (NLP). Chatbots can give away any and all data it is trained on, even if defenses are set up. You just need to figure out the right prompt that will subvert the defense mechanism in place. 
 
-# Day 2 - Log Analysis w/ Pandas and Matplotlab
+# Day 2 - O Data, All Ye Faithful (Log Analysis)
 Python is a powerful scripting language that can be used to quickly and easily sort through a large amount of data. 
 
 **Series** are a data structure in Pandas that is essentially a single column of data. 
@@ -27,7 +27,7 @@ I apologize for the misunderstanding. Here are the first bullet points for both 
 ### TLDR
 Python can be used to quickly sort through logs, especially those in csv style. Useful libraries for this includes Pandas and Matplotlab. Also, [Jupyter Notebooks](https://jupyter.org/) is a cool environment for using Python.
 
-# Day 3 - Brute Forcing 
+# Day 3 - Hydra is Coming to Town (Brute Forcing) 
 You can calculate the number of possible password combinations with the following formula: `n<sup>x</sup>`
 >💡 Where `n` is the number of possible values for one character, and `x` is the total number of characters.
 
@@ -74,7 +74,7 @@ To reveal the flag I just click on "Unlock Door."
 ### TLDR
 `Crunch` and `Hydra` are useful tools in tandem. `Crunch` can be used to generate wordlists for brute-forcing, while Hydra is needed to actually execute the attack with the wordlist. When executing Hydra against web-based target, it is especially important to analyze the target for the correct HTTP method to exploit, the proper parameter that will be changed each iteration, and the proper URL that expects this parameter.
 
-# Day 4 - Brute Forcing
+# Day 4 - Baby, it's CeWLd outside (Brute Forcing)
 CeWL ("cool") is a custom wordlist generator that can help to create wordlists that are tailored to a specific target. This plays into the idea that many people use personal details in their passwords, such as pet names, or their birthday as digits. 
 
 ```
@@ -120,6 +120,8 @@ Output containing username - password:
 ### TLDR
 `CeWL` is a great tool for creating custom wordlists. It can easily create these wordlists based on contents of websites. `wfuzz` is a fuzzing tool that can be used to create and send tons of payloads to a site, effectively brute-forcing the login. 
 
-# Day 5
+# Day 5 - A Christmas DOScovery: Tapes of Yule-tide Past (Reverse Engineering)
+
+
 
 # Day # - Title
