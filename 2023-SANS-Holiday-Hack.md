@@ -16,4 +16,7 @@ Notable commands include:
 * `find . -user john` - Look for all files owned by `john` under the current working directory.
 * `find . -size +108k -size -110k` - Look for all files between 108KB and 110KB in the current working directory.
 
-# 
+# Reportinator
+
+# Azure 101
+[Azure Ref](https://learn.microsoft.com/en-us/cli/azure/reference-index?view=azure-cli-latest)
