@@ -278,4 +278,27 @@ Linux commands are powerful and convenient tools for log analysis on-the-fly. Ju
 
 Honorable mention: `base64 -d` - Decode base64 encoded strings
 
+# Day 8 - Have a Holly, Jolly Byte! (Disk Forensics)
+In this challenge, we use FTK Imager to track down digital breadcrumbs to expose McGreedy's evil scheme.
+
+An emulated USB device is mounted as read-only on startup. The task is to investigate this drive, which has malware on it. I already know how to use FTK Imager, so this will not be discussed. 
+
+One important concept is exporting deleted files. In FTK Imager, deleted files are marked with an 'x'. To manually extract these files, you can right-click and hit "Export Files".
+
+## TLDR
+This challenged focused on using FTK Imager to load up a read-only mounted USB device to analyze its contents. Once the device was mounted, I was able to see the file structure, and analyze the contents of files. 
+
+This was all very trivial stuff, so there is not much to report on.
+
+# Day 9 - She sells C# shells by the C2shore (Malware Analysis)
+A **sandbox** for malware analysis is a secure, isolated environment within a computer system where suspicious or potentially malicious software can be executed and observed without risking harm to the host system or network. This allows security professionals to analyze the behavior of the malware, including any attempts to contact remote servers, changes it makes to the system, or other malicious activities, all while preventing the malware from causing real damage or spreading. 
+
+A typical environment setup of a malware sandbox contains the following:
+
+* **Network controls:** Sandboxes often have network controls to limit and monitor the network traffic the malware generates. This also prevents the propagation of malware in any other assets.
+* **Virtualization:** Many sandboxes use technologies like VMware, VirtualBox, or Hyper-V to run the malware in a controlled, isolated environment. This allows for easy snapshots, resets, and disposal after the analysis.
+* **Monitoring and logging:** Sandboxes record detailed logs of the malware's activities, including system interactions, network traffic, and file modification. These logs are invaluable for analyzing and understanding the malware's behavior.
+
+
+
 # Day # - Title
