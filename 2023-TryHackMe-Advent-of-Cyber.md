@@ -299,6 +299,64 @@ A typical environment setup of a malware sandbox contains the following:
 * **Virtualization:** Many sandboxes use technologies like VMware, VirtualBox, or Hyper-V to run the malware in a controlled, isolated environment. This allows for easy snapshots, resets, and disposal after the analysis.
 * **Monitoring and logging:** Sandboxes record detailed logs of the malware's activities, including system interactions, network traffic, and file modification. These logs are invaluable for analyzing and understanding the malware's behavior.
 
+## .NET
+.NET binaries are compiled files containing code written in languages compatible with the .NET framework, such as C#, VB.NET, F#, or managed C++. These are executable files that usually have a **.exe** or **.dll** extension.
 
+After compilation, these types are programs use an intermediate language that is translated into machine code during runtime by a Common Language Runtime. 
+
+The takeaway from this is that, while it is only possible to analyze a compiled binary by analyzing its machine code (assembly code), a C# binary can be decompiled so that the source code can be viewed. 
+
+## C#
+### Namespaces, Classes, Functions, and Variables
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/7cea87c9-b87f-4849-807d-e791395a8ba6)
+
+| Code Syntax | Details |
+| ----------- | ------- |
+| Namespace   | A container that organizes related code elements, such as classes, into a logical grouping. It helps prevent naming conflicts and provides structure to the code. In this example, the namespace `DemoOnly` is the namespace that contains the `BasicProgramming` class. |
+| Class       | Defines the structure and behavior (through functions or methods) of the objects it contains. In this example, `BasicProgramming` is a class that includes the `Main` function and the `ShowOutput` function. Moreover, the `Main` function is the program's entry point, where the program starts its execution. |
+| Function    | A reusable block of code that performs a specific task or action. In this example, the `ShowOutput` function takes a string (through the `text` argument) as an input and uses it on `Console.WriteLine` to print it as its output. Note that the `ShowOutput` function only receives one argument based on how it is written. |
+| Variable    | A named storage location that can hold data, such as numbers (integers), text (strings), or objects. In this example, `to_print` is a variable that handles the text: "Hello World!" |
+
+### For Loops
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/041f6601-f413-4ba7-ba72-a7c4adb8fe29)
+
+
+### Conditionals
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/a580c168-282d-464b-9a46-a2d52c60865c)
+
+
+### Importing Modules
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/e59f04f3-22bd-40bc-b115-9ccbb712a29d)
+
+## Command and Control (C2)
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/f7c4e6c4-cf07-47c0-b8d7-3e5735530933)
+>💡 If C2 traffic is found, it means that malware was already executed on the system.
+
+Some common components of malware with C2 capabilities are:
+1. **HTTP requests:** C2 servers often communicate with compromised assets using HTTP(s) requests. These requests can be used to send commands or receive data.
+2. **Command execution:** This behavior is the most common, allowing attackers to execute OS commands inside the machine.
+3. **Sleep or delay:** To evade detection and maintain stealth, threat actors typically instruct the running malware to enter a sleep or delay for a specific period. During this time, the malware won't do anything; it will only connect back to the C2 server once the timer completes.
+
+## dnSpy
+dnSpy is an open-source tool that can be used to decompile the C# binary and review its source code (reverse-engineering). We can also edit the code, and debug the code (run the code one step at a time).
+
+Once the defanged malware sample is open, I click on "Main" to open up the entry point of the malware.
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/519c9ad1-160b-452b-9072-b89d3e26c269)
+>💡 The Main function in a class is the program's entry point. The lines of code inside that function will be run one step at a time until the end.
+
+Before I can understand the main function, I have to look at the other smaller functions to understand what the program is trying to do. 
+
+To view these, expand the Program in the tree view:
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/5d403996-c040-440f-9279-ce2d20fd8df6)
+>💡 I am not going to document each function and what it does, but that is the main task for the exercise. 
+
+Once the separate parts of the program are analyzed, it is easier to look through the main function to decipher what is going on. 
+
+## TLDR
+Reverse-engineering code can be a daunting task. It is easier to start with analyzing each individual function within the program before diving into the main program. This way, it is possible to go through the program from top to bottom with a good understanding of each function's function (for lack of better words). This also requires a good understanding of the programming language at hand.
+
+## Day 10 - Inject the Halls with EXEC Queries
 
 # Day # - Title
