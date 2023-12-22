@@ -358,5 +358,72 @@ Once the separate parts of the program are analyzed, it is easier to look throug
 Reverse-engineering code can be a daunting task. It is easier to start with analyzing each individual function within the program before diving into the main program. This way, it is possible to go through the program from top to bottom with a good understanding of each function's function (for lack of better words). This also requires a good understanding of the programming language at hand.
 
 ## Day 10 - Inject the Halls with EXEC Queries
+This challenge focuses on SQL injection. 
+
+"**Relational databases** are structured data collections organized into tables, each consisting of various rows and columns. Within these collections, tables are interconnected with predefined relationships, facilitating efficient data organization and retrieval. For example, an e-commerce relational database might include tables for "customers", "orders", and "products", with relationships defined to link customer information to their respective orders through the use of identifiers"
+
+While `SELECT` is a statement that I am mostly familiar with, there is also the `INSERT` statement. 
+```
+INSERT INTO tbl_ornaments (ornament_id, elf_id, colour, category, material, date_created, price) VALUES (5, 105, 'Blue', 'Star', 'Glass', '2023-12-10', 4.99);
+```
+
+## PHP
+PHP comes into play when it is used to build and send SQL queries to a database. In code, this might look like:
+```
+// Execute an SQL query
+$query = "SELECT * FROM tbl_ornaments WHERE colour = 'Green'";
+$result = sqlsrv_query($conn, $query);
+```
+
+It is useful to find this so we can understand how our user input is gathered. In this case, we can see how the variable `colour` is obtained:
+```
+// Retrieve the GET parameter and save it as a variable
+$colour = $_GET['colour'];
+
+// Execute an SQL query with the user-supplied variable
+$query = "SELECT * FROM tbl_ornaments WHERE colour = '$colour'";
+$result = sqlsrv_query($conn, $query);
+```
+
+## SQLi
+A basic payload is as follows:
+```
+SELECT * FROM tbl_ornaments WHERE colour = '' OR 1=1 --'
+```
+>💡 We are saying to select all columns from the table where the row's entry for `colour` is `''` or `1=1`. Because `1=1` always equates to `TRUE`, each row of the table will print.
+
+Using `1=1` is something that you must be cautious about, as it is easy to overlook the scope of the statement. For example, if you are updating a database, you could accidentally update the value for a certain column on EVERY row.
+
+Taking this one step further, we can employ **stacked queries**. **Stacked queries** will allow an attacker to cancel the original (intended) query and, instead, execute additional SQL queries that could lead to data modification and calls to stored procedures or functions.
+
+This is the webform where we can inject user input: 
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/54f4929d-ef3d-478f-942a-6edfd07ede6d)
+
+And this is the URL after searching:
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/86104288-6b34-4cdc-bb4b-792561c0ce19)
+
+By altering the URL, we can try different user input. We can also generate errors like so:
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/22863cf9-0b43-4a12-b173-02a42f880afc)
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/27cabb6c-3294-46a3-b616-934fa1625e6e)
+>💡 Errors like this can be crucial for understanding the inner-workings of this system.
+
+Based on this information, we can visualize what the code probably looks like:
+```
+$age = $_GET['age'];
+$interests = $_GET['interests'];
+$budget = $_GET['budget'];
+
+$sql = "SELECT name FROM gifts WHERE age = '$age' AND interests = '$interests' AND budget <= '$budget'";
+
+$result = sqlsrv_query($conn, $sql);
+```
+
+
+
+
 
 # Day # - Title
