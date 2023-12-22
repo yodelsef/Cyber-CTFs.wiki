@@ -535,7 +535,7 @@ A tool we can use for this step is called `Whisker`. This is a C# tool that, onc
 ```
 .\Whisker.exe add /target:Administrator
 ```
->💡 Where `Administrator` is the vulnerable user.
+>💡 Where `Administrator` is the `CN` for the vulnerable user, in this case, `vansprinkles`.
 
 This will provide us with the authentication necessary to impersonate the vulnerable user using `Rubeus`. `Rubeus` is a tool that can be used to perform a pass-the-hash attack. 
 
