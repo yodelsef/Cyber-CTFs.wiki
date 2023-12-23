@@ -644,8 +644,8 @@ To:
 Then, remove the current config, copy the backup config to `config.xml`, and restart the service with `sudo systemctl restart jenkins`.
 
 ## TLDR
-
-
+Hardening systems is the main task for blue teamers. It is important to ensure that users, files, and services, are set up to be as secure as possible. In the exersize, the users should have been adhereing to a more strict password policy. Additionally, the `jenkins` and `ssh` services should have been set up with security in mind. Furthermore, passwords should not be stored in cleartext in a script or file. 
+ 
 
 
 # Day # - Title
