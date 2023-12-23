@@ -566,6 +566,14 @@ Pass-the-hash attacks require that a password hash is obtained for a user. Our f
 
 This could have been prevented by imposing more strict permissions on user objects. In this case, we found a user with the `GenericWrite` permission. If the user account did not have this permission, we would not have been able to simulate adding a malicious device, which updated the `msDS-KeyCredentialLink` attribute in our favor.
 
-# Day 12 - 
+# Day 12 - Sleighing Threats, One Layer at a Time (Defense In Depth)
+
+
+
+
+## TLDR
+
+
+
 
 # Day # - Title
