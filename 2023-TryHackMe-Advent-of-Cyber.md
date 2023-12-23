@@ -591,7 +591,57 @@ The next step is to look around at what resides on the system. The main artifact
 ![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/73b35570-9dee-4d43-88cb-f43a638db1e1)
 >💡 You can see the password is `13_1n_33`, which is used to `scp` a file to `/home/tracy/backups`
 
-Now, I log into the machine directly with tracy's credentials. After issuing the `id` command, I can see that tracy is in the sudo group. I can also see what 
+Now, I log into the machine directly with tracy's credentials. After issuing the `id` command, I can see that tracy is in the sudo group. I can also sudo `sudo -l` to see what commands this user can perform using sudo.
+
+Output of `sudo -l`:
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/f14be6d5-06ae-465a-9e40-abcbef4eec48)
+
+To gain root, use `sudo su` or `sudo -i`.
+
+## Hardening
+The first step towards hardening `jenkins` is to remove `tracy` from the `sudo` group. This can be done with the following command:
+```
+sudo deluser tracy sudo
+```
+>💡 You can confirm the changes by issuing `sudo -l -U tracy`. Also, these changes will only be effective for new sessions for tracy. 
+
+The next step is to harden SSH. We do this by making two changes to `/etc/ssh/sshd_config`:
+1. Change `#PasswordAuthentication yes` to `PasswordAuthentication no`
+2. Change `Include /etc/ssh/sshd_config.d/*.conf` so that it is commented out: `#Include /etc/ssh/sshd_config.d/*.conf`
+
+Then, restart `sshd`:
+```
+sudo systemctl restart ssh
+```
+
+Another hardening step is to enforce a strong password policy.
+
+The final hardening step we will take is to lock down the Jenkins web app. When browsing to `/var/lib/jenkins`, the config file, `config.xml` can be found. There is a also a backup named `config.xml.bak`. We can assume that the administrator backed up the original config file before making changes to it.
+
+Change this line of `config.xml.bak`:
+```
+<!--authorizationStrategy class="hudson.security.FullControlOnceLoggedInAuthorizationStrategy">   
+    <denyAnonymousReadAccess>true</denyAnonymousReadAccess>
+  </authorizationStrategy-->
+  <!--securityRealm class="hudson.security.HudsonPrivateSecurityRealm">  
+    <disableSignup>true</disableSignup>
+    <enableCaptcha>false</enableCaptcha>
+  </securityRealm-->
+```
+
+To:
+```
+<authorizationStrategy class="hudson.security.FullControlOnceLoggedInAuthorizationStrategy">   
+    <denyAnonymousReadAccess>true</denyAnonymousReadAccess>
+  </authorizationStrategy>
+  <securityRealm class="hudson.security.HudsonPrivateSecurityRealm">  
+    <disableSignup>true</disableSignup>
+    <enableCaptcha>false</enableCaptcha>
+  </securityRealm>
+```
+
+Then, remove the current config, copy the backup config to `config.xml`, and restart the service with `sudo systemctl restart jenkins`.
 
 ## TLDR
 
