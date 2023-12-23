@@ -537,7 +537,11 @@ A tool we can use for this step is called `Whisker`. This is a C# tool that, onc
 ```
 >💡 Where `Administrator` is the `CN` for the vulnerable user, in this case, `vansprinkles`.
 
-This will provide us with the authentication necessary to impersonate the vulnerable user using `Rubeus`. `Rubeus` is a tool that can be used to perform a pass-the-hash attack. 
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/300c07b5-c361-4ea2-93ee-94cd41bf4535)
+
+This will provide us with the authentication necessary to impersonate the vulnerable user using `Rubeus`. `Rubeus` is a tool that can be used to get the hash of a user once we have obtained a valid certificate from `Whisker`. 
+
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/83861b62-ddc1-454a-91a3-962bc806e1f8)
 
 Some background on the moving parts of this attack, which involves Kerberos heavily:
 
@@ -549,13 +553,19 @@ Once you've obtained the certificate, you can acquire a valid TGT and impersonat
 
 To perform the pass-the-hash attack, we can use a tool called `Evil-WinRM`. It uses **WinRM**, or Windows Remote Management, which is a protocol for remote management of Windows systems. 
 
-We will pass the hash that was obtained using Rubeus:
+We will pass the hash that was obtained using Rubeus, executed from my attacking machine:
 ```
 evil-winrm -i 10.10.200.162 -u Administrator -H F138C405BD9F3139994E220CE0212E7C
 ```
 >💡 Where `F138C405...` is the password hash. This provides us with a shell.
 
-## TLDR
+![image](https://github.com/JoeyTaubert/Cyber-CTFs/assets/71150744/545de0d7-d40d-49bd-9829-fb8f1afdbe28)
 
+## TLDR
+Pass-the-hash attacks require that a password hash is obtained for a user. Our first step towards getting this hash was enumerating users to see if any were misconfigured. Once this user has been located, we use `Whisker` to update the `msDS-KeyCredentialLink` attribute. Then, we use `Rubeus` to grab the password hash. Finally, we use `Evil-WinRM` to conduct the pass-the-hash attack. 
+
+This could have been prevented by imposing more strict permissions on user objects. In this case, we found a user with the `GenericWrite` permission. If the user account did not have this permission, we would not have been able to simulate adding a malicious device, which updated the `msDS-KeyCredentialLink` attribute in our favor.
+
+# Day 12
 
 # Day # - Title
