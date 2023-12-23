@@ -357,7 +357,7 @@ Once the separate parts of the program are analyzed, it is easier to look throug
 ## TLDR
 Reverse-engineering code can be a daunting task. It is easier to start with analyzing each individual function within the program before diving into the main program. This way, it is possible to go through the program from top to bottom with a good understanding of each function's function (for lack of better words). This also requires a good understanding of the programming language at hand.
 
-## Day 10 - Inject the Halls with EXEC Queries
+# Day 10 - Inject the Halls with EXEC Queries
 This challenge focuses on SQL injection. 
 
 "**Relational databases** are structured data collections organized into tables, each consisting of various rows and columns. Within these collections, tables are interconnected with predefined relationships, facilitating efficient data organization and retrieval. For example, an e-commerce relational database might include tables for "customers", "orders", and "products", with relationships defined to link customer information to their respective orders through the use of identifiers"
@@ -566,6 +566,6 @@ Pass-the-hash attacks require that a password hash is obtained for a user. Our f
 
 This could have been prevented by imposing more strict permissions on user objects. In this case, we found a user with the `GenericWrite` permission. If the user account did not have this permission, we would not have been able to simulate adding a malicious device, which updated the `msDS-KeyCredentialLink` attribute in our favor.
 
-# Day 12
+# Day 12 - 
 
 # Day # - Title
