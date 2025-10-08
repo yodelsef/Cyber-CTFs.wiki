@@ -16,24 +16,25 @@ For the flag, you need to take the MD5 hash of the GTUBE string and wrap it in `
 For each of these questions, you are provided with data and it is your goal to figure out which base was used to encode it. 
 
 1. Binary (Base2)
-* Uses `0` and `1`
+    1. Uses `0` and `1`
 2. Octal (Base8)
-* Uses digits `0-7` and is used for file permissions in Linux
+    2. Uses digits `0-7` and is used for file permissions in Linux
 3. Decimal (Base10)
-* Uses `0-9`
+    3. Uses `0-9`
 4. Hexadecimal (Base16)
-* Uses `0-9a-f`
+    4. Uses `0-9a-f`
 5. Base32
-* Uses `A-Z2-7` and is used in Google Authenticator keys. The giveaway for this one was the padding at the end of the data  "====".
+    5. Uses `A-Z2-7` and is used in Google Authenticator keys. The giveaway for this one was the padding at the end of the data  "====".
 6. Base45
-* Uses `0-9A-Z $%*+\-./:` (includes space). It was used for digital COVID passports in the EU.
+    6. Uses `0-9A-Z $%*+\-./:` (includes space). It was used for digital COVID passports in the EU.
 7. Base64
-* Uses `A-Za-z0-9+/=` and the giveaway is the padding "=="
+    7. Uses `A-Za-z0-9+/=` and the giveaway is the padding "=="
 8. Base85
-* The Adobe/Ascii85 variant usually starts with <~ and ends with ~>. The RFC 1924 variant uses a broader alphabet (you may see characters like ~, `, {, or }).
+    8. The Adobe/Ascii85 variant usually starts with <~ and ends with ~>. The RFC 1924 variant uses a broader alphabet (you may see characters like ~, `, {, or }).
 9. Base93
-* Chris got this one and idk how he did it lol
+    9. Chris got this one and idk how he did it lol
 10. Base65535
+    10. Can map to nearly every unicode character. Seeing mixes of weird characters/glyphs can indicate this base.
 
 Used [dcode.fr](https://www.dcode.fr/ascii-code) for questions 1-4. [CyberChef](https://cyberchef.org) can be used for questions 5 - 8. [Something](deadbeef) for question 9. And [better-converter.com](https://www.better-converter.com/Encoders-Decoders/Base65536-Decode) for question 10.
 
