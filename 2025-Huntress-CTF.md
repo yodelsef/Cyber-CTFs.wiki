@@ -7,7 +7,7 @@ For this challenge, we Google what the **Generic Test for Unsolicited Bulk Email
 XJSC4JDBQADN1.NSBN32IDNENGTUBE-STANDARD-ANTI-UBE-TEST-EMAILC.34X
 ```
 
-This string is used to test anti-spam email filters, and can be placed in email bodies to trigger the protection mechanisms.
+>✏️ This string is used to test anti-spam email filters, and can be placed in email bodies to trigger the protection mechanisms.
 
 ### Solution
 For the flag, you need to take the MD5 hash of the GTUBE string and wrap it in `flag{}`. I used [CyberChef](https://cyberchef.org/#recipe=MD5()&input=WEpTQzRKREJRQUROMS5OU0JOMzJJRE5FTkdUVUJFLVNUQU5EQVJELUFOVEktVUJFLVRFU1QtRU1BSUxDLjM0WA)
@@ -18,23 +18,23 @@ For each of these questions, you are provided with data and it is your goal to f
 1. Binary (Base2)
     1. Uses `0` and `1`
 2. Octal (Base8)
-    2. Uses digits `0-7` and is used for file permissions in Linux
+    1. Uses digits `0-7` and is used for file permissions in Linux
 3. Decimal (Base10)
-    3. Uses `0-9`
+    1. Uses `0-9`
 4. Hexadecimal (Base16)
-    4. Uses `0-9a-f`
+    1. Uses `0-9a-f`
 5. Base32
-    5. Uses `A-Z2-7` and is used in Google Authenticator keys. The giveaway for this one was the padding at the end of the data  "====".
+    1. Uses `A-Z2-7` and is used in Google Authenticator keys. The giveaway for this one was the padding at the end of the data  "====".
 6. Base45
-    6. Uses `0-9A-Z $%*+\-./:` (includes space). It was used for digital COVID passports in the EU.
+    1. Uses `0-9A-Z $%*+\-./:` (includes space). It was used for digital COVID passports in the EU.
 7. Base64
-    7. Uses `A-Za-z0-9+/=` and the giveaway is the padding "=="
+    1. Uses `A-Za-z0-9+/=` and the giveaway is the padding "=="
 8. Base85
-    8. The Adobe/Ascii85 variant usually starts with <~ and ends with ~>. The RFC 1924 variant uses a broader alphabet (you may see characters like ~, `, {, or }).
+    1. The Adobe/Ascii85 variant usually starts with <~ and ends with ~>. The RFC 1924 variant uses a broader alphabet (you may see characters like ~, `, {, or }).
 9. Base93
-    9. Chris got this one and idk how he did it lol
+    1. Chris got this one and idk how he did it lol
 10. Base65535
-    10. Can map to nearly every unicode character. Seeing mixes of weird characters/glyphs can indicate this base.
+    1. Can map to nearly every unicode character. Seeing mixes of weird characters/glyphs can indicate this base.
 
 Used [dcode.fr](https://www.dcode.fr/ascii-code) for questions 1-4. [CyberChef](https://cyberchef.org) can be used for questions 5 - 8. [Something](deadbeef) for question 9. And [better-converter.com](https://www.better-converter.com/Encoders-Decoders/Base65536-Decode) for question 10.
 
@@ -152,3 +152,14 @@ It found a `/flags.txt` URI which contains the flag.
 # Day 29
 # Day 30
 # Day 31
+
+# ALL TOOLS
+## Converters
+* CyberChef
+
+## Scanning
+* gobuster
+
+## WebApp Testing
+* BurpSuite
+* ZAP
