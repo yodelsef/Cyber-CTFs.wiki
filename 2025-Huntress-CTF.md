@@ -94,7 +94,14 @@ It found a `/flags.txt` URI which contains the flag.
 
 # Day 2
 ## OFA 
+You are given a web portal and can provide any username/password. Then you are taken to an MFA prompt. The gimmick is that, if you put in a random 6 numbers, a popup appears that gives you the correct code.
+___
+<img width="618" height="410" alt="image" src="https://github.com/user-attachments/assets/c4298c2e-09e1-4755-8fdb-e59d23363286" />
+
+___
+
 ### Solution
+Try 6 random numbers to get the real MFA code, then submit it for the flag.
 
 ## Spaghetti 
 ### Solution
