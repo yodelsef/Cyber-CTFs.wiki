@@ -9,9 +9,35 @@ XJSC4JDBQADN1.NSBN32IDNENGTUBE-STANDARD-ANTI-UBE-TEST-EMAILC.34X
 
 This string is used to test anti-spam email filters, and can be placed in email bodies to trigger the protection mechanisms.
 
-For the flag, you need to take the MD5 hash of the string. 
+### Solution
+For the flag, you need to take the MD5 hash of the GTUBE string and wrap it in `flag{}`. I used [CyberChef](https://cyberchef.org/#recipe=MD5()&input=WEpTQzRKREJRQUROMS5OU0JOMzJJRE5FTkdUVUJFLVNUQU5EQVJELUFOVEktVUJFLVRFU1QtRU1BSUxDLjM0WA)
 
 ## Cover All Your Bases
+For each of these questions, you are provided with data and it is your goal to figure out which base was used to encode it. 
+
+### Flag 1
+#### Solution
+### Flag 2 
+#### Solution
+### Flag 3 
+#### Solution
+### Flag 4 
+#### Solution
+### Flag 5 
+#### Solution
+### Flag 6 
+#### Solution
+### Flag 7 
+#### Solution
+### Flag 8 
+#### Solution
+### Flag 9 
+#### Solution
+### Flag 10 
+#### Solution
+
+
+
 ## Just A Little Bit
 ## QRception
 ## RFC 9309
