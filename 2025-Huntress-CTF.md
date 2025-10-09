@@ -104,6 +104,9 @@ ___
 Try 6 random numbers to get the real MFA code, then submit it for the flag.
 
 ## Spaghetti 
+The first flag is ASCII encoded within the temp file payload.
+
+
 ### Solution
 
 # Day 3
