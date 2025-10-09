@@ -121,21 +121,15 @@ Eventually I end up with the following code snippet that, when run, gives me the
 $filePath = "C:\Users\flare\Desktop\spaghetti\AYGIW.tmp"
 $MainFileSettings = Get-Content -Path $filePath
 
-$RunRBTX1 = "Paste is expired"
-
-Copy-Item 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegSvcs.exe' -Destination "$($env:temp)\RegSvcs.exe"
-
 $MainFileSettings = $MainFileSettings.replace('WT','00')
 $MailFileSettings = $MainFileSettings.Replace('~','000').Replace('%','4')
+
 $bytes = New-Object -TypeName byte[] -ArgumentList ($MainFileSettings.Length / 2)
 for ($i = 0; $i -lt $MainFileSettings.Length; $i += 2) {
     $bytes[$i / 2] = [Convert]::ToByte($MainFileSettings.Substring($i, 2), 16)
 }
 
 Write-Host $MainFileSettings | Set-Clipboard
-
-$OKM4 = (FonatozQZ("%1%%%1%1%1111%%%%11%%1%1%11%%%11%111%1%1%111%1%%%11%%1%1".Replace('%','0')))
-$x1ct = (FonatozQZ("0%00%00%0%%0%%%00%%%0%%00%%0%%%%0%%0%0%%0%%00%0%".Replace('%','1')))
 ```
 
 When decoded through a hex to ascii site, I see some familiar patterns:
