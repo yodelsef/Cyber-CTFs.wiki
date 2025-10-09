@@ -104,7 +104,46 @@ ___
 Try 6 random numbers to get the real MFA code, then submit it for the flag.
 
 ## Spaghetti 
-The first flag is ASCII encoded within the temp file payload.
+We are given a malware sample containing two files:
+* AYGIW.tmp
+* spaghetti
+
+When opening `spaghetti`, it becomes obvious it is a PowerShell script. So I add the `.ps1` extension and open it with PowerShell ISE.
+
+The script has a lot of comments that makes it difficult to read (probably over 1k+ comments). So I use ChatGPT to whip me up a script to remove them all (thanks ISE, no find & replace feature...?).
+
+Once the comments are removed, we are left with a ton of math (again, 1k+ lines of this crap) with bits of code sprinkled around. Thankfully, scrolling up and down the file makes it easy to spot the code. I copy and paste it all into a new PS file. 
+
+I label each function and codeblock, then I start from the first codeblock. I copy line by line into a new file, translating variables as I go. When a function is called, I just grab the code out of the function and paste it below the code.
+
+Eventually I end up with the following code snippet that, when run, gives me the hex version of the tmp file:
+```
+$filePath = "C:\Users\flare\Desktop\spaghetti\AYGIW.tmp"
+$MainFileSettings = Get-Content -Path $filePath
+
+$RunRBTX1 = "Paste is expired"
+
+Copy-Item 'C:\Windows\Microsoft.NET\Framework\v4.0.30319\RegSvcs.exe' -Destination "$($env:temp)\RegSvcs.exe"
+
+$MainFileSettings = $MainFileSettings.replace('WT','00')
+$MailFileSettings = $MainFileSettings.Replace('~','000').Replace('%','4')
+$bytes = New-Object -TypeName byte[] -ArgumentList ($MainFileSettings.Length / 2)
+for ($i = 0; $i -lt $MainFileSettings.Length; $i += 2) {
+    $bytes[$i / 2] = [Convert]::ToByte($MainFileSettings.Substring($i, 2), 16)
+}
+
+Write-Host $MainFileSettings | Set-Clipboard
+
+$OKM4 = (FonatozQZ("%1%%%1%1%1111%%%%11%%1%1%11%%%11%111%1%1%111%1%%%11%%1%1".Replace('%','0')))
+$x1ct = (FonatozQZ("0%00%00%0%%0%%%00%%%0%%00%%0%%%%0%%0%0%%0%%00%0%".Replace('%','1')))
+```
+
+When decoded through a hex to ascii site, I see some familiar patterns:
+```
+MZÿÿ¸@º´	Í!¸LÍ!This program cannot be run in DOS mode.
+```
+
+I copy the entire output into notepad and search for `flag{` for the first flag.
 
 
 ### Solution
