@@ -1,3 +1,5 @@
+See https://github.com/JoeyTaubert/2025-Huntress-CTF/tree/main
+
 ⚠️Please note this Wiki contains spoilers for the 2025 Huntress CTF⚠️
 
 # Day 1
